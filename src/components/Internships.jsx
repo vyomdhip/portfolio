@@ -9,7 +9,7 @@ function InternshipCard({ intern, index }) {
       className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-8 hover:scale-[1.02] transition-transform duration-300"
     >
       {/* Duration + badge */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <span className="font-mono text-xs text-white/40 uppercase tracking-wider">
           {intern.duration}
         </span>
