@@ -24,7 +24,7 @@ export default function Navbar() {
         isOpen
           ? "bg-[#ff2a2a] py-4"
           : isScrolled
-            ? "bg-transparent py-4"
+            ? "bg-black/75 backdrop-blur-md border-b border-white/10 py-4"
             : "bg-transparent py-6"
       }`}
     >
@@ -63,6 +63,7 @@ export default function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-white focus:outline-none"
           aria-label="Toggle menu"
+          aria-expanded={isOpen}
         >
           {isOpen ? (
             // X icon
