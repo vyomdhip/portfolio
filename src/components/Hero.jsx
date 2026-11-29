@@ -48,7 +48,7 @@ export default function Hero() {
       </video>
 
       {/* Readability gradient overlay */}
-      <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black/45 via-black/10 to-transparent" />
+      <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/45 via-black/10 to-transparent md:bg-gradient-to-r md:from-black/50 md:via-black/15 md:to-transparent" />
 
       {/* ── Left floating social bar (desktop) ── */}
       <div className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-6 mix-blend-difference">
@@ -147,7 +147,9 @@ export default function Hero() {
           >
             {heroContent.greeting},
             <br />
-            <span className="text-black">{heroContent.titleHighlight}</span>
+            <span className="inline-block bg-[#ff2a2a]/90 px-2.5 py-0.5 rounded-lg mt-1 text-black">
+              {heroContent.titleHighlight}
+            </span>
           </h1>
 
           {/* Subtitle */}
