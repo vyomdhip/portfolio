@@ -92,6 +92,7 @@ function ProjectCard({ project, aosDelay }) {
             ) : (
               <a
                 href="#"
+                aria-disabled="true"
                 onClick={(e) => e.preventDefault()}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-white/30 text-sm font-semibold cursor-not-allowed"
               >
