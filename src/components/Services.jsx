@@ -36,7 +36,7 @@ function TagCard({
       ref={cardRef}
       data-aos={aosType}
       data-aos-delay={aosDelay}
-      className={`w-72 sm:w-80 rounded-[2rem] p-2 transition-all duration-700 ${
+      className={`w-72 lg:w-80 rounded-[2rem] p-2 transition-all duration-700 ${
         isActive
           ? "bg-[#ff2a2a] shadow-[0_0_40px_rgba(255,42,42,0.4)] text-white"
           : "bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] text-gray-900 border border-gray-100"
@@ -96,7 +96,7 @@ export default function Services() {
   const cardConfigs = [
     {
       className:
-        "md:absolute md:top-[10px] md:right-[5%] lg:right-[10%] rotate-2 md:rotate-6",
+        "md:absolute md:top-[30px] lg:top-[10px] md:right-0 lg:right-[10%] rotate-2 md:rotate-6",
       aosType: "fade-left",
       aosDelay: 100,
     },
@@ -133,7 +133,7 @@ export default function Services() {
         {/* ── Header block ── */}
         <div
           data-aos="fade-up"
-          className="mb-12 md:mb-0 md:absolute top-10 left-0 md:w-[450px] z-20"
+          className="mb-12 md:mb-0 md:absolute top-10 left-0 md:w-[330px] lg:w-[450px] z-20"
         >
           <span className="inline-block px-4 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-gray-700 text-xs uppercase tracking-widest font-semibold mb-4">
             {skillsContent.badge}
