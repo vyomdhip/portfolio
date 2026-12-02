@@ -36,10 +36,10 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative w-full h-screen overflow-hidden bg-[#ff2a2a]">
-      {/* ── Background video (fit, never crop) ── */}
+      {/* ── Background video (cover viewport, keep head anchored at top) ── */}
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-contain object-top md:object-right z-0"
+        className="absolute inset-0 w-full h-full object-cover object-top z-0"
         playsInline
         poster={heroPoster}
         onEnded={() => setIsPlaying(false)}
@@ -48,7 +48,8 @@ export default function Hero() {
       </video>
 
       {/* Readability gradient overlay */}
-      <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/45 via-black/10 to-transparent md:bg-gradient-to-r md:from-black/50 md:via-black/15 md:to-transparent" />
+      <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/45 via-black/10 to-black/30 md:bg-gradient-to-r md:from-black/50 md:via-black/15 md:to-transparent" />
+      <div className="hidden md:block absolute inset-x-0 top-0 h-28 z-10 pointer-events-none bg-gradient-to-b from-black/30 to-transparent" />
 
       {/* ── Left floating social bar (desktop) ── */}
       <div className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-50 flex-col gap-6 mix-blend-difference">
@@ -94,7 +95,7 @@ export default function Hero() {
       </div>
 
       {/* ── Content container ── */}
-      <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 md:px-12 pb-20 md:pb-[8%] flex flex-col md:flex-row justify-end md:justify-between items-start md:items-end">
+      <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pb-12 md:pb-[8%] flex flex-col md:flex-row justify-end md:justify-between items-start md:items-end md:gap-8">
         {/* ── Left block — text & CTAs ── */}
         <div className="max-w-2xl" data-aos="fade-up" data-aos-delay="100">
           {/* Mobile social icons */}
@@ -142,7 +143,7 @@ export default function Hero() {
 
           {/* Title */}
           <h1
-            className="text-white text-3xl md:text-5xl font-bold leading-tight"
+            className="text-white text-3xl md:text-4xl lg:text-5xl font-bold leading-tight"
             data-aos="fade-up"
           >
             {heroContent.greeting},
@@ -212,7 +213,7 @@ export default function Hero() {
 
         {/* ── Right block — Play Reel control ── */}
         <div
-          className="mt-8 md:mt-0 flex flex-col items-center"
+          className="mt-6 md:mt-0 flex flex-col items-center shrink-0"
           data-aos="zoom-in"
           data-aos-delay="600"
         >
@@ -241,7 +242,7 @@ export default function Hero() {
               </svg>
             )}
           </button>
-          <span className="text-white text-[10px] md:text-xs uppercase tracking-widest mt-2 font-medium">
+          <span className="text-white text-[10px] md:text-xs uppercase tracking-widest mt-2 font-medium drop-shadow-sm">
             {isPlaying ? "Pause" : "Play Reel"}
           </span>
         </div>
