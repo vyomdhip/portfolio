@@ -148,7 +148,7 @@ export default function Hero() {
           >
             {heroContent.greeting},
             <br />
-            <span className="inline-block bg-[#ff2a2a]/90 px-2.5 py-0.5 rounded-lg mt-1 text-black">
+            <span className="text-transparent [-webkit-text-stroke:1px_black] md:[-webkit-text-stroke:1.5px_black]">
               {heroContent.titleHighlight}
             </span>
           </h1>
