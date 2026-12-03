@@ -25,23 +25,25 @@ export default function Navbar() {
           ? "bg-[#ff2a2a] py-4"
           : isScrolled
             ? "bg-black/75 backdrop-blur-md border-b border-white/10 py-4"
-            : "bg-transparent py-6"
+            : "bg-transparent py-4 md:py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex justify-between items-center">
         {/* ── Logo ── */}
-        <a href="#" className="text-white text-2xl font-black">
-          {personalInfo.brandName}
-          <span className="text-red-500">.</span>
-        </a>
+        <div className="md:flex-1 flex items-center">
+          <a href="#" className="text-white text-2xl font-black whitespace-nowrap">
+            {personalInfo.brandName}
+            <span className="text-red-500">.</span>
+          </a>
+        </div>
 
         {/* ── Desktop links (centre) ── */}
-        <div className="hidden md:flex space-x-8">
+        <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
           {navLinks.map((link) => (
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
-              className="group relative text-white/80 hover:text-white font-medium transition-colors"
+              className="group relative text-white/80 hover:text-white font-medium whitespace-nowrap transition-colors"
             >
               {link}
               {/* animated underline */}
@@ -51,12 +53,14 @@ export default function Navbar() {
         </div>
 
         {/* ── Hire Me pill (desktop) ── */}
-        <a
-          href={hireMeMailto}
-          className="hidden md:block px-6 py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-semibold backdrop-blur-md hover:bg-white/20 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-300"
-        >
-          Hire Me
-        </a>
+        <div className="hidden md:flex md:flex-1 justify-end">
+          <a
+            href={hireMeMailto}
+            className="px-6 py-2 rounded-full bg-white/10 border border-white/20 text-white font-semibold whitespace-nowrap backdrop-blur-md hover:bg-white/20 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-300"
+          >
+            Hire Me
+          </a>
+        </div>
 
         {/* ── Hamburger button (mobile) ── */}
         <button
@@ -101,7 +105,7 @@ export default function Navbar() {
 
       {/* ── Mobile dropdown ── */}
       <div
-        className={`md:hidden absolute top-full w-full bg-[#ff2a2a] shadow-2xl overflow-hidden transition-all duration-300 ${
+        className={`md:hidden absolute top-full left-0 w-full bg-[#ff2a2a] shadow-2xl overflow-hidden transition-all duration-300 ${
           isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
