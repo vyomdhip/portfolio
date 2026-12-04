@@ -24,7 +24,7 @@ export default function Navbar() {
         isOpen
           ? "bg-[#ff2a2a] py-4"
           : isScrolled
-            ? "bg-black/75 backdrop-blur-md border-b border-white/10 py-4"
+            ? "bg-black/75 backdrop-blur-md shadow-lg shadow-black/20 py-4"
             : "bg-transparent py-4 md:py-5"
       }`}
     >
