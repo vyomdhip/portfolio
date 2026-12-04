@@ -91,10 +91,10 @@ export default function Contact() {
       {/* ── Background Parallax Typography (Behind) ── */}
       <motion.div
         style={{ y }}
-        className="absolute top-8 left-0 w-full pointer-events-none z-0 overflow-hidden"
+        className="absolute top-8 left-0 w-full pointer-events-none z-0"
       >
         <div
-          className="text-[25vw] leading-[0.75] font-black uppercase tracking-tighter select-none scale-y-[1.6] origin-top text-white/5 whitespace-nowrap pl-4"
+          className="text-[25vw] leading-none font-black uppercase tracking-tighter select-none scale-y-[1.6] origin-top text-white/5 whitespace-nowrap pl-4"
           style={{ fontFamily: "'Impact', 'Arial Black', sans-serif" }}
         >
           Contact
