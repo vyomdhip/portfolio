@@ -117,7 +117,15 @@ export const internshipsList = [
   {
     organization: "SuprMentr Technologies Pvt. Ltd.",
     role: "MERN Stack Development Intern",
+    type: "Internship",
+    location: "Bengaluru",
     duration: "Feb 2026 - May 2026",
+    tenure: "15 Weeks",
+    highlights: [
+      "Completed a 15-week MERN stack internship building responsive and scalable full-stack web applications.",
+      "Developed the SubTrackr Subscription Management App capstone with recurring billing tracking, renewal reminders, and spending analytics.",
+      "Designed and integrated RESTful APIs, authentication, MongoDB schemas, and CRUD workflows following industry practices.",
+    ],
     skills: [
       "Frontend Development",
       "Backend Development",
