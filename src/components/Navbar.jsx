@@ -1,17 +1,105 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { personalInfo } from "../data/portfolioData";
 
+const SECTION_IDS = ["home", "about", "skills", "process", "projects", "contact"];
+
 // ── Navigation bar ──────────────────────────────────────────
-// Fixed top bar with scroll-aware styling & mobile drawer.
+// Fixed top bar with scroll-aware styling, active section sync & mobile drawer.
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 50);
+  const [activeSection, setActiveSection] = useState(() => {
+    const initial = window.location.hash.replace("#", "");
+    return SECTION_IDS.includes(initial) ? initial : "home";
+  });
 
-  // Track scroll position to toggle navbar background
+  // Temporarily locks scroll-spy updates while smooth-scrolling to a clicked link
+  const navLockRef = useRef({ target: null, timer: null });
+
+  // Track scroll position for navbar backdrop and active section hash sync
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let rafId = null;
+
+    const clearNavLock = () => {
+      if (navLockRef.current.timer) {
+        clearTimeout(navLockRef.current.timer);
+      }
+      navLockRef.current = { target: null, timer: null };
+    };
+
+    const getVisibleSection = () => {
+      // If scrolled to the very bottom, activate the final section
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        return SECTION_IDS[SECTION_IDS.length - 1];
+      }
+
+      const triggerY = window.innerHeight * 0.35;
+      let current = SECTION_IDS[0];
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          current = id;
+        }
+      }
+      return current;
+    };
+
+    const updateOnScroll = () => {
+      rafId = null;
+      setIsScrolled(window.scrollY > 50);
+
+      const current = getVisibleSection();
+      const lockedTarget = navLockRef.current.target;
+
+      if (lockedTarget) {
+        if (current === lockedTarget) {
+          clearNavLock();
+        } else {
+          return;
+        }
+      }
+
+      setActiveSection(current);
+
+      const nextHash = `#${current}`;
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, "", nextHash);
+      }
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    const handleHashChange = () => {
+      const target = window.location.hash.replace("#", "");
+      if (!SECTION_IDS.includes(target)) return;
+
+      clearNavLock();
+      setActiveSection(target);
+      navLockRef.current.target = target;
+      navLockRef.current.timer = setTimeout(clearNavLock, 900);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener("wheel", clearNavLock, { passive: true });
+    window.addEventListener("touchstart", clearNavLock, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener("wheel", clearNavLock);
+      window.removeEventListener("touchstart", clearNavLock);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      clearNavLock();
+    };
   }, []);
 
   const navLinks = ["Home", "About", "Skills", "Projects", "Contact"];
@@ -31,7 +119,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex justify-between items-center">
         {/* ── Logo ── */}
         <div className="md:flex-1 flex items-center">
-          <a href="#" className="text-white text-2xl font-black whitespace-nowrap">
+          <a href="#home" className="text-white text-2xl font-black whitespace-nowrap">
             {personalInfo.brandName}
             <span className="text-red-500">.</span>
           </a>
@@ -39,17 +127,29 @@ export default function Navbar() {
 
         {/* ── Desktop links (centre) ── */}
         <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-          {navLinks.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="group relative text-white/80 hover:text-white font-medium whitespace-nowrap transition-colors"
-            >
-              {link}
-              {/* animated underline */}
-              <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-red-500 transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const targetId = link.toLowerCase();
+            const isActive = activeSection === targetId;
+
+            return (
+              <a
+                key={link}
+                href={`#${targetId}`}
+                aria-current={isActive ? "location" : undefined}
+                className={`group relative font-medium whitespace-nowrap transition-colors ${
+                  isActive ? "text-white" : "text-white/80 hover:text-white"
+                }`}
+              >
+                {link}
+                {/* animated underline */}
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 transition-all duration-300 ${
+                    isScrolled ? "bg-red-500" : "bg-white"
+                  } ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         {/* ── Hire Me pill (desktop) ── */}
@@ -110,16 +210,24 @@ export default function Navbar() {
         }`}
       >
         <div className="px-6 pb-6 pt-2 flex flex-col">
-          {navLinks.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              onClick={() => setIsOpen(false)}
-              className="text-white font-bold text-lg py-3 border-b border-white/20 hover:text-black transition-colors"
-            >
-              {link}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const targetId = link.toLowerCase();
+            const isActive = activeSection === targetId;
+
+            return (
+              <a
+                key={link}
+                href={`#${targetId}`}
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => setIsOpen(false)}
+                className={`font-bold text-lg py-3 border-b border-white/20 transition-colors ${
+                  isActive ? "text-black" : "text-white hover:text-black"
+                }`}
+              >
+                {link}
+              </a>
+            );
+          })}
 
           {/* Full-width Hire Me button */}
           <a
