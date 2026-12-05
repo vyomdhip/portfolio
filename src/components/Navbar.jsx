@@ -4,19 +4,19 @@ import { personalInfo } from "../data/portfolioData";
 const SECTION_IDS = ["home", "about", "skills", "process", "projects", "contact"];
 
 // ── Navigation bar ──────────────────────────────────────────
-// Fixed top bar with scroll-aware styling, active section sync & mobile drawer.
+// Fixed top bar with scroll-aware styling, #section hash sync & mobile drawer.
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 50);
   const [activeSection, setActiveSection] = useState(() => {
-    const initial = window.location.hash.replace("#", "");
+    const initial = window.location.hash.replace("#", "").toLowerCase();
     return SECTION_IDS.includes(initial) ? initial : "home";
   });
 
   // Temporarily locks scroll-spy updates while smooth-scrolling to a clicked link
   const navLockRef = useRef({ target: null, timer: null });
 
-  // Track scroll position for navbar backdrop and active section hash sync
+  // Track scroll position for navbar backdrop and #section URL hash sync
   useEffect(() => {
     let rafId = null;
 
@@ -25,6 +25,12 @@ export default function Navbar() {
         clearTimeout(navLockRef.current.timer);
       }
       navLockRef.current = { target: null, timer: null };
+    };
+
+    const lockNavigation = (target, timeoutMs = 1500) => {
+      clearNavLock();
+      navLockRef.current.target = target;
+      navLockRef.current.timer = setTimeout(clearNavLock, timeoutMs);
     };
 
     const getVisibleSection = () => {
@@ -78,22 +84,22 @@ export default function Navbar() {
     };
 
     const handleHashChange = () => {
-      const target = window.location.hash.replace("#", "");
+      const target = window.location.hash.replace("#", "").toLowerCase();
       if (!SECTION_IDS.includes(target)) return;
 
-      clearNavLock();
+      lockNavigation(target);
       setActiveSection(target);
-      navLockRef.current.target = target;
-      navLockRef.current.timer = setTimeout(clearNavLock, 900);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scrollend", clearNavLock, { passive: true });
     window.addEventListener("hashchange", handleHashChange);
     window.addEventListener("wheel", clearNavLock, { passive: true });
     window.addEventListener("touchstart", clearNavLock, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scrollend", clearNavLock);
       window.removeEventListener("hashchange", handleHashChange);
       window.removeEventListener("wheel", clearNavLock);
       window.removeEventListener("touchstart", clearNavLock);
