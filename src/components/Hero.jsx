@@ -35,11 +35,16 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative w-full h-screen overflow-hidden bg-[#ff2a2a]">
-      {/* ── Background video (cover viewport, keep head anchored at top) ── */}
+    <section id="home" className="relative w-full h-screen overflow-hidden bg-[#fa1811]">
+      {/* ── Seamless studio backdrop (extends wall & glossy desk on >16:9 screens) ── */}
+      <div className="hidden [@media(min-aspect-ratio:16/9)]:block absolute inset-0 z-0 pointer-events-none bg-[#fa1811]">
+        <div className="absolute inset-x-0 top-[90.1%] bottom-0 border-t-2 border-[#bd190d] bg-gradient-to-b from-[#fa2414] via-[#fa1c0b] to-[#fb1b07]" />
+      </div>
+
+      {/* ── Background video (full vertical frame visible; extends seamlessly on wide screens) ── */}
       <video
         ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover object-top z-0"
+        className="absolute inset-0 w-full h-full object-cover object-center [@media(min-aspect-ratio:16/9)]:inset-y-0 [@media(min-aspect-ratio:16/9)]:left-1/2 [@media(min-aspect-ratio:16/9)]:right-auto [@media(min-aspect-ratio:16/9)]:-translate-x-1/2 [@media(min-aspect-ratio:16/9)]:w-auto [@media(min-aspect-ratio:16/9)]:max-w-none [@media(min-aspect-ratio:16/9)]:aspect-video [@media(min-aspect-ratio:16/9)]:object-contain [@media(min-aspect-ratio:16/9)]:[mask-image:linear-gradient(to_right,transparent,black_2%,black_98%,transparent)] z-0"
         playsInline
         poster={heroPoster}
         onEnded={() => setIsPlaying(false)}
@@ -249,7 +254,7 @@ export default function Hero() {
       </div>
 
       {/* ── Bouncing scroll-down arrow (desktop) ── */}
-      <div className="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce pointer-events-none">
+      <div className="hidden md:block absolute bottom-5 left-1/2 -translate-x-1/2 z-20 animate-bounce pointer-events-none">
         <svg
           className="w-6 h-6 text-white"
           fill="none"
