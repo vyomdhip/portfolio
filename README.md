@@ -2,7 +2,7 @@
 
 Personal developer portfolio showcasing full-stack Java and MERN applications, experience, skills, and interactive UI animations.
 
-**Live site:** https://YOUR-SITE-URL/
+**Live site:** https://vyomdhipportfolio.netlify.app/
 
 ## Tech stack
 
@@ -12,6 +12,7 @@ Personal developer portfolio showcasing full-stack Java and MERN applications, e
 - Framer Motion
 - AOS (Animate On Scroll)
 - EmailJS
+- React QR Code
 - WebGL (fluid splash cursor)
 
 ## Run locally
@@ -20,11 +21,14 @@ Personal developer portfolio showcasing full-stack Java and MERN applications, e
 npm install
 npm run dev
 npm run build
+npm run lint
 ```
 
-## Environment variables
+## Deployment & environment variables
 
-Create a `.env.local` file in the project root to enable EmailJS contact form submissions (otherwise the form falls back to your default email client):
+Deployed on **Netlify** from the Vite production build (`npm run build` → `dist/`).
+
+Create a `.env.local` file in the project root (and configure the same keys under Netlify environment variables for Builds) to enable EmailJS contact form submissions — otherwise the form falls back to your default email client:
 
 - `VITE_EMAILJS_SERVICE_ID`
 - `VITE_EMAILJS_TEMPLATE_ID`
